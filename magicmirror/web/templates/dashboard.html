@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}魔镜 - 温暖生活{% endblock %}
+{% block nav_dashboard %}active{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-4">
+    <div>
+        <h2 class="page-title">
+            <span id="greeting-text">Good Morning</span>, 清华才子 <span id="greeting-emoji">☀️</span>
+        </h2>
+        <span class="text-muted" id="current-date-display">正在同步时间...</span>
+    </div>
+    <div>
+        <button type="button" class="sunny-btn me-2" onclick="capturePhoto(event)">
+            <i class="bi bi-camera-fill"></i> 记录美好
+        </button>
+        <button type="button" class="sunny-btn me-2" style="background: #FFD54F; color: #5D4037; font-weight: 800;"
+            onclick="generateSuggestion(event)">
+            <i class="bi bi-magic"></i> AI 建议
+        </button>
+        <button type="button" class="sunny-btn" id="voice-btn"
+            style="background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%); color: white; font-weight: 800;"
+            onclick="openVoiceChat()">
+            <i class="bi bi-mic-fill"></i> 语音助手
+        </button>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="sunny-card warm">
+            <span class="card-label"><i class="bi bi-thermometer-sun"></i> 身体温度</span>
+            <div>
+                <span class="card-value" id="body-temp">--</span>
+                <span class="card-unit">°C</span>
+            </div>
+            <div class="progress" style="height: 8px; margin-top: 15px; border-radius: 10px;">
+                <div class="progress-bar" id="body-temp-bar" style="background: var(--warm-gradient); width: 0%"></div>
+            </div>
+            <small class="text-muted mt-2 d-block" id="body-temp-status">等待检测...</small>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="sunny-card fresh">
+            <span class="card-label"><i class="bi bi-flower1"></i> 居家环境</span>
+            <div class="d-flex justify-content-between mt-3">
+                <div>
+                    <div class="fw-bold fs-3" id="temperature">--</div>
+                    <small class="text-muted">室温 °C</small>
+                </div>
+                <div style="border-left: 2px solid #f0f0f0; margin: 0 10px;"></div>
+                <div>
+                    <div class="fw-bold fs-3" id="humidity">--</div>
+                    <small class="text-muted">湿度 %</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="sunny-card love">
+            <span class="card-label"><i class="bi bi-emoji-smile"></i> 今日心情</span>
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h4 class="mb-0 fw-bold" id="emotion-text" style="color: #4A4A4A;">--</h4>
+                    <small class="text-muted">AI 视觉分析</small>
+                </div>
+                <div class="emoji-display" id="emotion-emoji">--</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-4">
+        <div class="sunny-card" style="position: relative;">
+            <div style="position:absolute; top:0; left:0; width:100%; height:6px; background: #f6d365;"></div>
+            <span class="card-label"><i class="bi bi-stars"></i> 状态评分</span>
+            <div class="d-flex align-items-end justify-content-between">
+                <div>
+                    <span class="card-value" id="skin-score" style="color: #fda085;">--</span>
+                    <span class="card-unit">分</span>
+                </div>
+                <div class="text-end">
+                    <div class="fw-bold" id="light-level">--</div>
+                    <small class="text-muted">光照 Lux</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="ios-weather-card">
+            <div class="weather-bg-shape shape-1"></div>
+            <div class="weather-bg-shape shape-2"></div>
+
+            <div class="weather-content">
+                <div class="weather-header">
+                    <div class="location-box">
+                        <div class="city-en" id="city-en">Loading...</div>
+                        <div class="location-cn">
+                            <i class="bi bi-geo-alt-fill" style="font-size: 0.75rem;"></i>
+                            <span id="location-cn">正在同步...</span>
+                        </div>
+                    </div>
+                    <div class="date-box">
+                        <span class="date-text" id="date-text">--/--</span>
+                        <span class="week-text" id="week-text">--</span>
+                    </div>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temp-wrapper">
+                        <span class="temp-huge" id="current-temp">--</span>
+                        <span class="temp-symbol">°</span>
+                    </div>
+
+                    <div class="weather-status-box">
+                        <i class="bi bi-cloud-sun-fill weather-icon-lg" id="weather-icon"></i>
+                        <span class="weather-text" id="weather-text">--</span>
+                    </div>
+                </div>
+
+                <div class="weather-footer">
+                    <div class="detail-item">
+                        <span class="detail-label">体感</span>
+                        <span class="detail-value">
+                            <span id="val-feels">--</span><span class="unit-small">°</span>
+                        </span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">湿度</span>
+                        <span class="detail-value">
+                            <span id="val-humidity">--</span><span class="unit-small">%</span>
+                        </span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label" id="val-wind-dir">风向</span>
+                        <span class="detail-value">
+                            <span id="val-wind-class">--</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+        <div class="sunny-card" style="height: 100%;">
+            <span class="card-label">室温变化 (1小时)</span>
+            <div id="temp-trend-chart" style="width: 100%; height: 250px;"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="sunny-card">
+            <span class="card-label">AI 贴心助手 (DeepSeek)</span>
+            <div class="suggestion-bubble">
+                <div class="d-flex">
+                    <i class="bi bi-chat-quote-fill me-3 fs-3 text-warning"></i>
+                    <div id="ai-suggestion-text">
+                        正在读取您的身体数据，请稍候...
+                        <br><small class="text-muted">（数据来源于传感器与视觉分析）</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="voice-chat-overlay" class="voice-chat-overlay" style="display: none;">
+    <div class="voice-chat-window">
+        <div class="chat-header">
+            <div class="d-flex align-items-center">
+                <div class="ai-avatar me-2">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <div>
+                    <h5 class="mb-0 fw-bold">Magic Assistant</h5>
+                    <small class="text-white-50" id="chat-status">Ready to help</small>
+                </div>
+            </div>
+            <button class="btn-close-chat" onclick="closeVoiceChat()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="chat-body" id="chat-body">
+            <div class="message ai-message">
+                <div class="message-content">
+                    你好！我是你的智能魔镜助手。
+                    <br>点击下方的麦克风告诉我你想做什么吧~ ✨
+                </div>
+                <div class="message-time" id="init-msg-time"></div>
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <button id="mic-toggle-btn" class="mic-button" onclick="toggleMicState()">
+                <i class="bi bi-mic-fill"></i>
+                <div class="ripple-ring"></div>
+                <div class="ripple-ring delay-1"></div>
+            </button>
+            <p class="mic-hint" id="mic-hint">点击开始说话</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

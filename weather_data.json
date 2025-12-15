@@ -1,0 +1,105 @@
+{
+  "location": {
+    "country": "中国",
+    "province": "山东省",
+    "city": "青岛市",
+    "name": "青岛市"
+  },
+  "now": {
+    "temp": 1,
+    "feels_like": -1,
+    "text": "晴",
+    "wind_class": "2级",
+    "wind_dir": "北风",
+    "humidity": 31,
+    "pressure": "--",
+    "uptime": "20251203184000"
+  },
+  "forecasts": [
+    {
+      "date": "2025-12-03",
+      "week": "星期三",
+      "text_day": "晴",
+      "text_night": "晴",
+      "high": 4,
+      "low": 1,
+      "wc_day": "4~5级",
+      "wd_day": "西北风",
+      "wc_night": "3~4级",
+      "wd_night": "西南风"
+    },
+    {
+      "date": "2025-12-04",
+      "week": "星期四",
+      "text_day": "晴",
+      "text_night": "晴",
+      "high": 7,
+      "low": 1,
+      "wc_day": "3~4级",
+      "wd_day": "西北风",
+      "wc_night": "3~4级",
+      "wd_night": "西北风"
+    },
+    {
+      "date": "2025-12-05",
+      "week": "星期五",
+      "text_day": "多云",
+      "text_night": "多云",
+      "high": 9,
+      "low": 6,
+      "wc_day": "3~4级",
+      "wd_day": "西南风",
+      "wc_night": "3~4级",
+      "wd_night": "西南风"
+    },
+    {
+      "date": "2025-12-06",
+      "week": "星期六",
+      "text_day": "晴",
+      "text_night": "晴",
+      "high": 12,
+      "low": 7,
+      "wc_day": "3~4级",
+      "wd_day": "西南风",
+      "wc_night": "3~4级",
+      "wd_night": "西南风"
+    },
+    {
+      "date": "2025-12-07",
+      "week": "星期日",
+      "text_day": "晴",
+      "text_night": "晴",
+      "high": 12,
+      "low": 3,
+      "wc_day": "4~5级",
+      "wd_day": "西北风",
+      "wc_night": "4~5级",
+      "wd_night": "北风"
+    },
+    {
+      "date": "2025-12-08",
+      "week": "星期一",
+      "text_day": "晴",
+      "text_night": "晴",
+      "high": 8,
+      "low": 3,
+      "wc_day": "3~4级",
+      "wd_day": "北风",
+      "wc_night": "3~4级",
+      "wd_night": "北风"
+    },
+    {
+      "date": "2025-12-09",
+      "week": "星期二",
+      "text_day": "多云",
+      "text_night": "多云",
+      "high": 10,
+      "low": 9,
+      "wc_day": "3~4级",
+      "wd_day": "南风",
+      "wc_night": "3~4级",
+      "wd_night": "南风"
+    }
+  ],
+  "updated_at": "2025-12-03T18:48:13.674042"
+}

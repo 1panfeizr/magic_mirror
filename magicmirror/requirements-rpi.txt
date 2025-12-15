@@ -1,0 +1,27 @@
+# 树莓派专用依赖包
+# 这些库仅在树莓派上安装，Windows用户无需安装
+#
+# 安装命令:
+#   sudo pip3 install -r requirements-rpi.txt
+#
+# 或者使用系统包管理器安装:
+#   sudo apt install python3-rpi.gpio python3-smbus
+
+# ============ GPIO控制 ============
+RPi.GPIO==0.7.1
+
+# ============ DHT11温湿度传感器 ============
+# 方式1: pip安装
+Adafruit-DHT==1.4.0
+
+# 方式2 (推荐): 从源码编译安装
+# git clone https://github.com/adafruit/Adafruit_Python_DHT.git
+# cd Adafruit_Python_DHT
+# sudo python3 setup.py install
+
+# ============ I2C通信 ============
+smbus2==0.4.3
+
+# ============ 系统工具 ============
+# 用于系统信息获取（可选）
+psutil==5.9.6

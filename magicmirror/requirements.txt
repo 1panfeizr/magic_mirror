@@ -1,0 +1,55 @@
+# 智能健康魔镜系统 - Python依赖包列表
+#
+# 安装说明:
+#   Windows: pip install -r requirements.txt
+#   树莓派: pip install -r requirements.txt && pip install -r requirements-rpi.txt
+
+# ============ Web框架 ============
+Flask==3.0.0
+Flask-SocketIO==5.3.5
+Flask-CORS==4.0.0
+python-socketio==5.10.0
+python-engineio==4.8.0
+eventlet==0.33.3
+
+# ============ 计算机视觉 ============
+# 注意: opencv-contrib-python 已包含 opencv-python 的所有功能，无需同时安装
+opencv-contrib-python==4.8.1.78
+numpy==1.24.3
+Pillow==10.1.0
+
+# ============ 图形界面 ============
+# tkinter UI 已移除，将使用 PyQt 替代
+# pygame==2.5.2  # 已移除
+
+# ============ 音频处理 ============
+# Windows 安装 PyAudio 说明:
+#   如果 pip install 失败，请从以下链接下载对应版本的 .whl 文件:
+#   https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio
+#   然后运行: pip install PyAudio-0.2.14-cpXX-cpXX-win_amd64.whl
+PyAudio==0.2.14
+SpeechRecognition==3.10.1
+edge-tts==6.1.9
+
+# ============ AI推理 ============
+scikit-learn==1.4.0
+openai>=1.0.0  # 用于DeepSeek API (兼容OpenAI接口)
+
+# ============ 工具库 ============
+requests==2.31.0
+python-dotenv==1.0.0
+schedule==1.2.0
+psutil==5.9.6
+
+# ============ 云存储 ============
+oss2==2.18.0  # 阿里云OSS Python SDK
+
+# ============ 可选: 树莓派传感器驱动 ============
+# Windows用户跳过此部分，树莓派用户需要单独安装
+# 详见 requirements-rpi.txt
+
+# ============ 开发工具 (可选) ============
+pytest==7.4.3
+pytest-mock==3.12.0
+black==23.12.1
+flake8==7.0.0

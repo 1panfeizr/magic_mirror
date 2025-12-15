@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}美好瞬间 - Magic Mirror{% endblock %}
+{% block nav_photos %}active{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/photos.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark">美好瞬间</h2>
+        <p class="text-secondary">记录每一个微笑的时刻</p>
+    </div>
+</div>
+
+<div class="row g-4" id="photo-grid">
+    <div class="col-12 text-center py-5 text-muted">
+        <div class="spinner-border text-warning" role="status"></div>
+        <div class="mt-2">正在冲洗照片...</div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center align-items-center mt-5 mb-5" id="pagination-controls"
+    style="display: none !important;">
+    <button class="pagination-btn" id="prev-btn" onclick="changePage(-1)">
+        <i class="bi bi-chevron-left"></i> 上一页
+    </button>
+    <span class="pagination-info" id="page-info">第 1 / 1 页</span>
+    <button class="pagination-btn" id="next-btn" onclick="changePage(1)">
+        下一页 <i class="bi bi-chevron-right"></i>
+    </button>
+</div>
+
+<button class="fab-camera" onclick="capturePhoto()" title="拍一张">
+    <i class="bi bi-camera-fill"></i>
+</button>
+
+<div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-content-custom">
+            <div class="preview-card">
+                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+                <img src="" id="modal-img" class="preview-img" alt="Preview">
+                <div class="preview-meta">
+                    <span id="modal-time"></span>
+                    <span id="modal-badge" class="emotion-badge position-static"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/photos.js') }}"></script>
+{% endblock %}

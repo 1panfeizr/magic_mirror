@@ -1,0 +1,944 @@
+/* ========================================= */
+/* PART 1: 原有仪表盘卡片样式 (保持暖色基调) */
+/* ========================================= */
+.sunny-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    border: none;
+    position: relative;
+    overflow: hidden;
+
+    /* 核心：添加动效过渡 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+/* 鼠标悬停动效：上浮 + 投影加深 (与天气卡片一致) */
+.sunny-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+/* 顶部装饰条保持不变 */
+.sunny-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #eee;
+}
+
+.sunny-card.warm::after {
+    background: var(--sun-gradient);
+}
+
+.sunny-card.fresh::after {
+    background: var(--fresh-gradient);
+}
+
+.sunny-card.love::after {
+    background: var(--warm-gradient);
+}
+
+.card-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.card-value {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.card-unit {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.suggestion-bubble {
+    background: #FFF8E1;
+    border-radius: 20px;
+    padding: 20px;
+    border-left: 5px solid #FFC107;
+    color: #5D4037;
+    font-style: italic;
+    position: relative;
+}
+
+.emoji-display {
+    font-size: 3rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+.custom-notification {
+    /* JS动态生成样式，此处预留 */
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-emoji {
+    font-size: 2.5rem;
+}
+
+.notification-text {
+    flex: 1;
+    white-space: pre-line;
+    line-height: 1.5;
+}
+
+
+/* ========================================= */
+/* PART 2: 语音悬浮窗 (暖色艺术版) */
+/* ========================================= */
+
+/* 全屏遮罩层 (暖色调微晕) */
+.voice-chat-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(60, 40, 40, 0.4);
+    /* 偏暖的深色遮罩 */
+    backdrop-filter: blur(8px);
+    /* 加重模糊，突出前景 */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 悬浮窗口主体 */
+.voice-chat-window {
+    width: 450px;
+    height: 700px;
+    max-width: 90%;
+    max-height: 90vh;
+    background: #fff;
+    border-radius: 30px;
+    /* 更圆润 */
+    box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.95);
+    opacity: 0;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    /* 弹性动画 */
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* --- [重点修改] 顶部标题栏 (暖色渐变) --- */
+.chat-header {
+    padding: 25px;
+    /* 日落暖橙渐变 */
+    background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(255, 94, 98, 0.3);
+    z-index: 10;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 标题栏背景的微光装饰 */
+.chat-header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+    animation: rotateLight 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateLight {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ai-avatar {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* --- [重点设计] 艺术感关闭按钮 --- */
+.btn-close-chat {
+    /* 基础复位 */
+    background: transparent;
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 玻璃态背景 */
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 里面的 X 号，用字体图标或者 SVG 都可以，这里微调原来的图标 */
+.btn-close-chat i {
+    font-size: 1.2rem;
+    transition: transform 0.4s ease;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 悬停效果：变成绯红色，旋转，放大 */
+.btn-close-chat:hover {
+    background: #fff;
+    /* 变白底 */
+    color: #FF5E62;
+    /* 红叉 */
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4);
+    border-color: white;
+}
+
+/* --- 中间对话内容区 --- */
+.chat-body {
+    flex: 1;
+    background: #FFF5F0;
+    /* 极淡的暖肤色背景 */
+    padding: 20px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    /* 背景纹理 (可选) */
+    background-image: radial-gradient(#FF9966 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+    background-color: #fff9f6;
+}
+
+/* 消息气泡通用 */
+.message {
+    max-width: 85%;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease-out;
+}
+
+.message-content {
+    padding: 14px 18px;
+    border-radius: 20px;
+    font-size: 1rem;
+    line-height: 1.6;
+    position: relative;
+    word-wrap: break-word;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.message-time {
+    font-size: 0.75rem;
+    color: #bcaaa4;
+    /* 暖灰色 */
+    margin-top: 6px;
+    margin-left: 8px;
+}
+
+/* AI 消息 (白底 + 暖字) */
+.ai-message {
+    align-self: flex-start;
+}
+
+.ai-message .message-content {
+    background: white;
+    color: #5D4037;
+    /* 深咖啡色文字 */
+    border-bottom-left-radius: 4px;
+    border: 1px solid #fff0e6;
+}
+
+/* 用户消息 (暖色背景) */
+.user-message {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.user-message .message-content {
+    /* 暖橙色渐变 */
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    background: #FF8A65;
+    /* 备选纯色: 珊瑚橙 */
+    background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+    /* 温暖阳光 */
+    color: #5D4037;
+    /* 深咖啡字，对比度更柔和 */
+    color: #fff;
+    /* 或者白字 */
+    /* 最终决定：白字配暖橙渐变，最清晰 */
+    background: linear-gradient(135deg, #FFB75E 0%, #ED8F03 100%);
+    color: white;
+
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(237, 143, 3, 0.2);
+}
+
+.user-message .message-time {
+    margin-right: 8px;
+}
+
+/* --- 底部控制区 (纯白 + 阴影) --- */
+.chat-footer {
+    padding: 20px;
+    background: white;
+    border-top: 1px solid #ffe0d1;
+    /* 暖色分割线 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 150px;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.02);
+}
+
+/* 麦克风大按钮 (默认态：淡雅的暖色) */
+.mic-button {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: none;
+    /* 浅蜜桃色渐变 */
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    /* 银白 */
+    background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+    /* 冰淇淋色 */
+    background: #FFF3E0;
+    /* 奶油色 */
+    color: #FF7043;
+    /* 橙红色图标 */
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 112, 67, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: 2px solid white;
+}
+
+.mic-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 25px rgba(255, 112, 67, 0.25);
+    background: #FFE0B2;
+}
+
+/* 激活状态 (录音中：热烈的暖色) */
+.mic-button.listening {
+    /* 激情的红橙色 */
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    /* 粉嫩 */
+    background: linear-gradient(to right, #ff512f, #dd2476);
+    /* 浆果红 */
+    color: white;
+    transform: scale(1.15);
+    box-shadow: 0 10px 30px rgba(221, 36, 118, 0.4);
+    border-color: #ffcccc;
+}
+
+/* 波纹动画 (改为粉色系) */
+.ripple-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #ff512f;
+    opacity: 0;
+    z-index: 1;
+}
+
+.mic-button.listening .ripple-ring {
+    animation: ripple 1.6s infinite;
+}
+
+.mic-button.listening .ripple-ring.delay-1 {
+    animation-delay: 0.6s;
+}
+
+.mic-hint {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    color: #8D6E63;
+    /* 暖棕色文字 */
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+/* 动画定义 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.95) translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(15px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes ripple {
+    0% {
+        width: 100%;
+        height: 100%;
+        opacity: 0.6;
+        border-width: 3px;
+    }
+
+    100% {
+        width: 220%;
+        height: 220%;
+        opacity: 0;
+        border-width: 0px;
+    }
+}
+
+.typing-cursor::after {
+    content: '●';
+    /* 改为圆点光标 */
+    color: #FF7043;
+    animation: blink 1s infinite;
+    margin-left: 3px;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ========================================= */
+/* Markdown 内容美化样式 */
+/* ========================================= */
+.markdown-content {
+    line-height: 1.8;
+    color: #5D4037;
+}
+
+.markdown-content p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.markdown-content strong {
+    color: #FF6F00;
+    font-weight: 700;
+    background: rgba(255, 193, 7, 0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+    color: #FF6F00;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.markdown-content h1 {
+    font-size: 1.6rem;
+    border-bottom: 2px solid #FFC107;
+    padding-bottom: 0.5rem;
+}
+
+.markdown-content h2 {
+    font-size: 1.4rem;
+}
+
+.markdown-content h3 {
+    font-size: 1.2rem;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.markdown-content li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.markdown-content code {
+    background: rgba(255, 152, 0, 0.1);
+    color: #E65100;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.markdown-content pre {
+    background: #FFF3E0;
+    border-left: 4px solid #FF9800;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+.markdown-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.markdown-content blockquote {
+    border-left: 4px solid #FFC107;
+    padding-left: 1rem;
+    margin-left: 0;
+    color: #6D4C41;
+    font-style: italic;
+    background: rgba(255, 193, 7, 0.05);
+    padding: 1rem;
+    border-radius: 0 6px 6px 0;
+}
+
+.markdown-content a {
+    color: #FF6F00;
+    text-decoration: none;
+    border-bottom: 1px dashed #FF9800;
+    transition: all 0.3s;
+}
+
+.markdown-content a:hover {
+    color: #E65100;
+    border-bottom-color: #E65100;
+}
+
+.markdown-content hr {
+    border: none;
+    border-top: 2px dashed #FFE0B2;
+    margin: 1.5rem 0;
+}
+
+/* Emoji 样式增强 */
+.markdown-content p:first-line {
+    font-size: 1.05em;
+}
+
+/* ========================================= */
+/* AI对话消息中的Markdown样式 */
+/* ========================================= */
+.ai-message .message-content.markdown-content {
+    padding: 14px 18px;
+    line-height: 1.7;
+}
+
+.ai-message .message-content.markdown-content p {
+    margin-bottom: 0.8rem;
+}
+
+.ai-message .message-content.markdown-content p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-message .message-content.markdown-content strong {
+    color: #FF6F00;
+    font-weight: 700;
+    background: rgba(255, 193, 7, 0.12);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.ai-message .message-content.markdown-content h1,
+.ai-message .message-content.markdown-content h2,
+.ai-message .message-content.markdown-content h3 {
+    color: #FF6F00;
+    font-weight: 700;
+    margin-top: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.ai-message .message-content.markdown-content h1 {
+    font-size: 1.3rem;
+}
+
+.ai-message .message-content.markdown-content h2 {
+    font-size: 1.2rem;
+}
+
+.ai-message .message-content.markdown-content h3 {
+    font-size: 1.1rem;
+}
+
+.ai-message .message-content.markdown-content ul,
+.ai-message .message-content.markdown-content ol {
+    padding-left: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.ai-message .message-content.markdown-content li {
+    margin-bottom: 0.3rem;
+}
+
+.ai-message .message-content.markdown-content code {
+    background: rgba(255, 152, 0, 0.08);
+    color: #E65100;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.ai-message .message-content.markdown-content pre {
+    background: #FFF8E1;
+    border-left: 3px solid #FF9800;
+    padding: 0.8rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 0.5rem 0;
+}
+
+.ai-message .message-content.markdown-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.ai-message .message-content.markdown-content blockquote {
+    border-left: 3px solid #FFC107;
+    padding-left: 0.8rem;
+    margin: 0.5rem 0;
+    color: #6D4C41;
+    font-style: italic;
+    background: rgba(255, 193, 7, 0.04);
+    padding: 0.8rem;
+    border-radius: 0 6px 6px 0;
+}
+
+.ai-message .message-content.markdown-content a {
+    color: #FF6F00;
+    text-decoration: none;
+    border-bottom: 1px dashed #FF9800;
+}
+
+.ai-message .message-content.markdown-content a:hover {
+    color: #E65100;
+    border-bottom-color: #E65100;
+}
+
+/* ========================================= */
+/* PART 3: iOS 风格天气卡片 (新增) */
+/* ========================================= */
+.ios-weather-card {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(255, 94, 98, 0.3);
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ios-weather-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(255, 94, 98, 0.4);
+}
+
+/* 背景光影 (稍微放大了一点) */
+.weather-bg-shape {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    filter: blur(35px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.shape-1 {
+    width: 180px;
+    height: 180px;
+    top: -50px;
+    right: -50px;
+}
+
+.shape-2 {
+    width: 220px;
+    height: 220px;
+    bottom: -70px;
+    left: -60px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* 内容布局 (内边距稍微减小，显得更紧凑) */
+.weather-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    /* 原来是 24px */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 头部 (字体整体放大) */
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* 英文城市名放大 */
+.city-en {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 中文定位放大 */
+.location-cn {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.95;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.date-box {
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.date-text {
+    display: block;
+}
+
+.week-text {
+    display: block;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+/* 中部温度与图标 (显著放大) */
+.weather-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+
+.temp-wrapper {
+    display: flex;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+/* 大数字温度放大 */
+.temp-huge {
+    font-size: 5.6rem;
+    font-weight: 700;
+    letter-spacing: -3px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.temp-symbol {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-left: 2px;
+    opacity: 0.9;
+}
+
+.weather-status-box {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* 主图标放大 */
+.weather-icon-lg {
+    font-size: 4rem;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+    margin-bottom: -5px;
+}
+
+/* 天气文字放大 */
+.weather-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 底部数据 (核心修改：调整网格比例) */
+.weather-footer {
+    display: grid;
+    /* 【重要修改】这里调整了比例，让第一个格子(体感)更宽 */
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 15px 0;
+    /* 稍微增加了一点高度 */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.detail-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 底部标签和数值也稍微放大 */
+.detail-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.unit-small {
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.9;
+}

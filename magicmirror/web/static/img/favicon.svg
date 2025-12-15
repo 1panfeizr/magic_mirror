@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="voidGrad" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="80%" stop-color="#1a0b2e" />
+      <stop offset="100%" stop-color="#2d1b4e" />
+    </radialGradient>
+
+    <linearGradient id="magicNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2ff" /> <stop offset="50%" stop-color="#bd00ff" /> <stop offset="100%" stop-color="#ff0055" /> </linearGradient>
+
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="32" cy="32" r="26" fill="url(#voidGrad)" />
+
+  <path d="M32 6 A 26 26 0 0 1 58 32 A 26 26 0 0 1 32 58 A 26 26 0 0 1 6 32" 
+        fill="none" 
+        stroke="url(#magicNeon)" 
+        stroke-width="3" 
+        stroke-linecap="round"
+        filter="url(#strongGlow)" />
+  
+  <circle cx="12" cy="20" r="2" fill="#00f2ff" filter="url(#strongGlow)" opacity="0.8" />
+  <circle cx="54" cy="45" r="1.5" fill="#bd00ff" filter="url(#strongGlow)" opacity="0.8" />
+
+  <g transform="translate(32, 32)">
+    <path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#fff" filter="url(#strongGlow)">
+      <animate attributeName="opacity" values="1;0.5;1" dur="4s" repeatCount="indefinite" />
+      <animateTransform attributeName="transform" type="scale" values="1;0.8;1" dur="4s" repeatCount="indefinite" />
+    </path>
+  </g>
+  
+  <path d="M20 40 Q 32 48 44 40" fill="none" stroke="#fff" stroke-width="1" opacity="0.2" />
+
+</svg>

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}智慧设置 - Magic Mirror{% endblock %}
+{% block nav_settings %}active{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-dark mb-4">智慧设置</h2>
+
+        <div class="sunny-card">
+            <h5 class="fw-bold mb-4">✨ 智能感知</h5>
+
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-4 border-bottom">
+                <div>
+                    <div class="fw-bold">人体感应亮屏 (PIR)</div>
+                    <small class="text-muted">当检测到有人在镜子前时自动点亮屏幕</small>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="pir-switch" checked
+                        style="width: 3em; height: 1.5em;">
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-4 border-bottom">
+                <div>
+                    <div class="fw-bold">自动亮度调节</div>
+                    <small class="text-muted">根据室内光线自动调整屏幕亮度，夜间更柔和</small>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="auto-bright-switch" checked
+                        style="width: 3em; height: 1.5em;">
+                </div>
+            </div>
+
+            <div class="mb-4 pb-4 border-bottom">
+                <label class="fw-bold mb-2">屏幕亮度</label>
+                <div class="d-flex align-items-center">
+                    <input type="range" class="form-range flex-grow-1 me-3" min="0" max="100" step="5" value="100"
+                        id="brightness-range" oninput="updateBrightnessLabel(this.value)">
+                    <span class="badge bg-light text-dark border px-3 py-2" id="brightness-label">100%</span>
+                </div>
+                <small class="text-muted">手动调节屏幕亮度（关闭自动亮度后生效）</small>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold mb-2">无人休眠延时</label>
+                <div class="d-flex align-items-center">
+                    <input type="range" class="form-range flex-grow-1 me-3" min="30" max="600" step="30" value="300"
+                        id="timeout-range" oninput="updateTimeoutLabel(this.value)">
+                    <span class="badge bg-light text-dark border px-3 py-2" id="timeout-label">300秒</span>
+                </div>
+                <small class="text-muted">无人活动后多久关闭屏幕</small>
+            </div>
+        </div>
+
+        <div class="sunny-card mt-4">
+            <h5 class="fw-bold mb-4">🔧 系统信息</h5>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-4">
+                        <small class="text-muted d-block">IP 地址</small>
+                        <span class="fw-bold font-monospace" id="sys-ip">获取中...</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-4">
+                        <small class="text-muted d-block">运行时间</small>
+                        <span class="fw-bold" id="sys-uptime">计算中...</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-4">
+                        <small class="text-muted d-block">存储空间</small>
+                        <span class="fw-bold text-success" id="sys-disk">检测中...</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-4">
+                        <small class="text-muted d-block">软件版本</small>
+                        <span class="fw-bold" id="sys-version">v1.0.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-end mt-3">
+            <button class="sunny-btn" onclick="saveSettings()">
+                保存配置
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

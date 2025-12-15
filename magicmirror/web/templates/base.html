@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Magic Mirror OS{% endblock %}</title>
+
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <i class="bi bi-stars logo-icon"></i>
+                <h4 class="mt-2 fw-bold" style="color: #4A4A4A;">Magic Mirror</h4>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="/dashboard" class="{% block nav_dashboard %}{% endblock %}">
+                        <i class="bi bi-grid-1x2-fill"></i> 仪表盘
+                    </a>
+                </li>
+                <li>
+                    <a href="/history" class="{% block nav_history %}{% endblock %}">
+                        <i class="bi bi-clock-history"></i> 健康时光轴
+                    </a>
+                </li>
+                <li>
+                    <a href="/photos" class="{% block nav_photos %}{% endblock %}">
+                        <i class="bi bi-images"></i> 美好瞬间
+                    </a>
+                </li>
+                <li>
+                    <a href="/settings" class="{% block nav_settings %}{% endblock %}">
+                        <i class="bi bi-sliders"></i> 智慧设置
+                    </a>
+                </li>
+            </ul>
+
+            <div class="system-status">
+                <small class="text-uppercase text-secondary fw-bold"
+                    style="font-size: 0.7rem; letter-spacing: 1px;">SYSTEM HEALTH</small>
+
+                <div class="status-row" id="sensor-row" data-bs-toggle="tooltip" data-bs-html="true"
+                    data-bs-placement="right" title="加载中...">
+                    <span><i class="bi bi-cpu"></i> 传感器</span>
+                    <span class="badge bg-secondary rounded-pill" id="sensor-count">--/--</span>
+                </div>
+
+                <div class="status-row" id="ai-row" data-bs-toggle="tooltip" data-bs-html="true"
+                    data-bs-placement="right" title="加载中...">
+                    <span><i class="bi bi-robot"></i> AI 引擎</span>
+                    <span class="badge bg-secondary rounded-pill" id="ai-count">--/--</span>
+                </div>
+            </div>
+        </nav>
+
+        <div id="content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Markdown解析库 marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>
